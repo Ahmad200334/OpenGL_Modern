@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.VC.db
+
+# Build artifacts
+Debug/
+Release/
+x64/
+x86/
+CMakeFiles/
+CMakeCache.txt
+*.obj
+*.exe
+*.dll
+*.lib
+
+# Temporary / logs
+*.log
+*.tmp
