@@ -1,0 +1,39 @@
+﻿
+
+cmake_minimum_required(VERSION 3.10)
+project(ModernOpenGLScene)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+ file(GLOB SRC_FILES
+    src/*.cpp
+    src/*.c
+    src/*.h
+)
+
+ add_library(glad external/glad/src/glad.c)
+target_include_directories(glad PUBLIC external/glad/include)
+
+ add_subdirectory(external/glfw)
+
+ include_directories(
+    external/glm
+    external/rapidjson/include
+    src  
+)
+ 
+include_directories(
+    external/glad/include
+    external/glfw/include
+    external/glm
+    external/rapidjson/include
+    ${CMAKE_SOURCE_DIR}/src  
+)
+
+ add_executable(ModernOpenGLScene ${SRC_FILES})
+ add_subdirectory(external/glfw)
+ 
+target_link_libraries(ModernOpenGLScene PRIVATE glad glfw ${GLFW_LIBRARIES} OpenGL::GL)
+
+ target_link_libraries(ModernOpenGLScene PRIVATE glfw glad OpenGL::GL)
